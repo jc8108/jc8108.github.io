@@ -1,0 +1,23 @@
+baseURL = "https://jc8108.github.io/"
+languageCode = "en-us"
+title = "JC Security"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Hello World :)"
+  prompt = "jc@sec:~$"
+
+[markup.highlight]
+  noClasses = false
+  style = "github-dark"
+
+[[menus.main]]
+  name = "about"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "github"
+  url = "https://github.com/jc8108"
+  weight = 2

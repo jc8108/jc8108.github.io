@@ -1,0 +1,59 @@
+# Edit this file to update the About / resume page.
+# Lines marked TODO need your details before publishing.
+
+name: Joshua "J" Curry
+title: SOC Analyst · Detection Engineering · Threat Hunting
+location: San Diego, CA · Open to remote
+summary: >-
+  Tier 2 SOC analyst at an MSSP, covering security operations for about
+  40 client tenants. Most of my day is spent hunting in Microsoft Sentinel and
+  Rapid7 InsightIDR, investigating BEC and identity attacks in Entra and Active
+  Directory, and writing detections that hold up across many different
+  environments. On the side I work on offensive security and use labs to
+  understand what attackers do, so I can catch it sooner.
+
+contact:
+  - label: email
+    value: you@example.com        # TODO: your public email
+    url: mailto:you@example.com   # TODO
+  - label: github
+    value: github.com/jc8108
+    url: https://github.com/jc8108
+  - label: linkedin
+    value: linkedin.com/in/TODO   # TODO
+    url: https://www.linkedin.com/in/TODO
+
+experience:
+  - role: Tier 2 SOC Analyst
+    org: FIT Solutions (MSSP)
+    dates: 20XX – Present          # TODO
+    points:
+      - Run alert triage, investigations, and threat hunts across ~40 client tenants in Microsoft Sentinel and Rapid7 InsightIDR.
+      - Investigate business email compromise and identity attacks across Entra ID and Active Directory.
+      - Build and tune detections in KQL and LEQL that work across many different client environments.
+      - Lead onboarding for every new SOC analyst hired and mentor them well past their first 30 days.
+  - role: Security Support Analyst
+    org: SAIC
+    dates: 20XX – 20XX             # TODO
+    points:
+      - TODO — one or two lines on what you did here.
+
+skills:
+  - key: siem
+    values: [Microsoft Sentinel, Rapid7 InsightIDR]
+  - key: query
+    values: [KQL, LEQL]
+  - key: identity
+    values: [Entra ID, Active Directory]
+  - key: focus
+    values: [Detection engineering, Threat hunting, BEC investigation]
+  - key: offense
+    values: [Offensive security, HTB / THM labs]
+
+certifications:
+  - name: GCIH
+    issuer: GIAC Certified Incident Handler
+  - name: PNPT
+    issuer: Practical Network Penetration Tester (TCM Security)
+  - name: CCD L2
+    issuer: CyberDefenders Certified Defender

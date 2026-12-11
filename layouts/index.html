@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{ $r := site.Data.resume }}
+<section class="hero">
+  <p class="cmd"><span class="sigil">$</span> whoami</p>
+  <h1>{{ $r.name }}</h1>
+  <p class="role">{{ $r.title }}</p>
+  <p class="muted loc">{{ $r.location }}</p>
+  <p class="summary">{{ $r.summary }}</p>
+  <ul class="contact">
+    {{ range $r.contact }}
+      <li><span class="key">{{ .label }}</span> <a href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ .value }}</a></li>
+    {{ end }}
+  </ul>
+</section>
+
+{{ with .Content }}
+<section>
+  <h2 class="sec"><span class="sigil">&gt;</span> about</h2>
+  <div class="prose">{{ . }}</div>
+</section>
+{{ end }}
+
+<section>
+  <h2 class="sec"><span class="sigil">&gt;</span> experience</h2>
+  {{ range $r.experience }}
+  <article class="job">
+    <div class="job-head">
+      <h3>{{ .role }} <span class="org">@ {{ .org }}</span></h3>
+      <span class="dates">{{ .dates }}</span>
+    </div>
+    <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+  </article>
+  {{ end }}
+</section>
+
+<section>
+  <h2 class="sec"><span class="sigil">&gt;</span> skills</h2>
+  <dl class="skills">
+    {{ range $r.skills }}
+      <div><dt>{{ .key }}:</dt><dd>{{ range $i, $v := .values }}{{ if $i }}<span class="sep">,</span> {{ end }}<span class="val">{{ $v }}</span>{{ end }}</dd></div>
+    {{ end }}
+  </dl>
+</section>
+
+<section>
+  <h2 class="sec"><span class="sigil">&gt;</span> certifications</h2>
+  <ul class="certs">
+    {{ range $r.certifications }}
+      <li><span class="cert">{{ .name }}</span><span class="muted">{{ .issuer }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
