@@ -2,15 +2,17 @@
 {{ $r := site.Data.resume }}
 <section class="hero">
   <p class="cmd"><span class="sigil">$</span> whoami</p>
-  <h1>{{ $r.name }}</h1>
-  <p class="role">{{ $r.title }}</p>
-  <p class="muted loc">{{ $r.location }}</p>
-  <p class="summary">{{ $r.summary }}</p>
+  {{ with $r.name }}<h1>{{ . }}</h1>{{ end }}
+  {{ with $r.title }}<p class="role">{{ . }}</p>{{ end }}
+  {{ with $r.location }}<p class="muted loc">{{ . }}</p>{{ end }}
+  {{ with $r.summary }}<p class="summary">{{ . }}</p>{{ end }}
+  {{ with $r.contact }}
   <ul class="contact">
-    {{ range $r.contact }}
+    {{ range . }}
       <li><span class="key">{{ .label }}</span> <a href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ .value }}</a></li>
     {{ end }}
   </ul>
+  {{ end }}
 </section>
 
 {{ with .Content }}
@@ -20,34 +22,40 @@
 </section>
 {{ end }}
 
+{{ with $r.experience }}
 <section>
   <h2 class="sec"><span class="sigil">&gt;</span> experience</h2>
-  {{ range $r.experience }}
+  {{ range . }}
   <article class="job">
     <div class="job-head">
-      <h3>{{ .role }} <span class="org">@ {{ .org }}</span></h3>
-      <span class="dates">{{ .dates }}</span>
+      <h3>{{ .role }}{{ with .org }} <span class="org">@ {{ . }}</span>{{ end }}</h3>
+      {{ with .dates }}<span class="dates">{{ . }}</span>{{ end }}
     </div>
-    <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   </article>
   {{ end }}
 </section>
+{{ end }}
 
+{{ with $r.skills }}
 <section>
   <h2 class="sec"><span class="sigil">&gt;</span> skills</h2>
   <dl class="skills">
-    {{ range $r.skills }}
+    {{ range . }}
       <div><dt>{{ .key }}:</dt><dd>{{ range $i, $v := .values }}{{ if $i }}<span class="sep">,</span> {{ end }}<span class="val">{{ $v }}</span>{{ end }}</dd></div>
     {{ end }}
   </dl>
 </section>
+{{ end }}
 
+{{ with $r.certifications }}
 <section>
   <h2 class="sec"><span class="sigil">&gt;</span> certifications</h2>
   <ul class="certs">
-    {{ range $r.certifications }}
-      <li><span class="cert">{{ .name }}</span><span class="muted">{{ .issuer }}</span></li>
+    {{ range . }}
+      <li><span class="cert">{{ .name }}</span>{{ with .issuer }}<span class="muted">{{ . }}</span>{{ end }}</li>
     {{ end }}
   </ul>
 </section>
+{{ end }}
 {{ end }}
