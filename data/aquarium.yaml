@@ -220,8 +220,7 @@ groups:
     tagline: "One fake Microsoft sign-in page, many URLs"
     cover: "12.webp"
     blurb: >-
-      Copies of the Microsoft 365 sign-in page. The page itself barely changes
-      from kit to kit, so the URL is where the differences are.
+      Copies of the Microsoft 365 sign-in page.
     attack: ["T1056.003", "T1583.001"]
     tanks:
       - name: "Microsoft 365 sign-in clone"
