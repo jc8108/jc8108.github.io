@@ -23,6 +23,11 @@ disableKinds = ["taxonomy", "term"]
   weight = 2
 
 [[menus.main]]
+  name = "labs"
+  url = "/labs/"
+  weight = 3
+
+[[menus.main]]
   name = "github"
   url = "https://github.com/jc8108"
-  weight = 3
+  weight = 4

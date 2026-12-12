@@ -1,0 +1,71 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="cmd"><span class="sigil">$</span> ls ~/labs</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="summary prose">{{ . }}</div>{{ end }}
+</section>
+
+{{ $vis := slice }}
+{{ range hugo.Data.labs.labs }}{{ if or hugo.IsServer (not .draft) }}{{ $vis = $vis | append . }}{{ end }}{{ end }}
+
+{{/* Order: most material first (screenshots + path steps + ATT&CK tags + defender notes), ties alphabetical */}}
+{{ $scored := slice }}
+{{ range sort $vis "name" }}
+  {{ $score := add (len (.shots | default slice)) (len (.path | default slice)) (len (.attack | default slice)) (len (.defender | default slice)) }}
+  {{ $scored = $scored | append (merge . (dict "score" $score)) }}
+{{ end }}
+
+{{ if $vis }}
+<div class="lab-grid">
+  {{ range $lab := sort $scored "score" "desc" }}
+  {{ $link := $lab.link }}
+  {{ if and (not $link) $lab.slug (eq $lab.platform "HTB") }}{{ $link = printf "https://app.hackthebox.com/machines/%s" $lab.slug }}{{ end }}
+  {{ $icon := "" }}
+  {{ with $lab.slug }}{{ if fileExists (printf "static/labs/icons/%s.webp" .) }}{{ $icon = printf "/labs/icons/%s.webp" . }}{{ end }}{{ end }}
+  <article class="lab">
+    <div class="lab-head">
+      {{ with $icon }}<img class="lab-icon" src="{{ . }}" alt="" width="44" height="44">{{ end }}
+      <h2>
+        {{- if $link -}}
+          <a href="{{ $link }}" target="_blank" rel="noopener" title="Open {{ $lab.name }} on {{ $lab.platform }}">{{ $lab.name }} <span class="ext" aria-hidden="true">&#8599;</span></a>
+        {{- else -}}
+          {{ $lab.name }}
+        {{- end -}}
+        {{ if $lab.draft }} <span class="draft">draft</span>{{ end }}
+      </h2>
+      <span class="lab-meta">{{ $lab.platform }}{{ with $lab.os }} · {{ . }}{{ end }}{{ with $lab.difficulty }} · {{ . }}{{ end }}{{ with $lab.solve }} · <span class="solve">solve #{{ . }}</span>{{ end }}</span>
+    </div>
+
+    <ol class="lab-path">{{ range $lab.path }}<li>{{ . }}</li>{{ end }}</ol>
+
+    {{ with $lab.attack }}
+    <p class="attack">{{ range . }}<a class="tag" href="https://attack.mitre.org/techniques/{{ replace . "." "/" }}/" target="_blank" rel="noopener" title="View {{ . }} on MITRE ATT&amp;CK">{{ . }} <span aria-hidden="true">&#8599;</span></a>{{ end }}</p>
+    {{ end }}
+
+    {{ with $lab.defender }}
+    <div class="defender">
+      <p class="defender-title"><span class="sigil">#</span> what a defender would see</p>
+      <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    {{ end }}
+
+    {{ with $lab.shots }}
+    {{ $n := len . }}
+    <div class="lab-gallery" data-gallery>
+      {{ range $i, $s := . }}
+        {{ $cfg := imageConfig (printf "static/labs/shots/%s" $s.src) }}
+        <a class="zoom{{ if gt $i 0 }} lab-more{{ end }}" href="/labs/shots/{{ $s.src }}" data-step="{{ $lab.name }}: {{ $s.alt }}">
+          <img src="/labs/shots/{{ $s.src }}" alt="{{ $s.alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" loading="lazy">
+        </a>
+      {{ end }}
+      {{ if gt $n 1 }}<span class="lab-count">{{ $n }} screenshots · click to browse</span>{{ end }}
+    </div>
+    {{ end }}
+  </article>
+  {{ end }}
+</div>
+{{ else }}
+<p class="muted">Labs are on the way. Check back soon.</p>
+{{ end }}
+{{ partial "lightbox.html" . }}
+{{ end }}

@@ -1,0 +1,33 @@
+<dialog id="lightbox" class="lightbox" aria-label="Enlarged screenshot">
+  <img src="" alt="">
+  <p class="lb-cap"></p>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById("lightbox");
+  if (!d || !d.showModal) return;
+  const img = d.querySelector("img"), cap = d.querySelector(".lb-cap");
+  let set = [], i = 0;
+  const show = () => {
+    const a = set[i];
+    img.src = a.href;
+    img.alt = a.querySelector("img").alt;
+    cap.textContent = (a.dataset.step || "") +
+      (set.length > 1 ? "  ·  " + (i + 1) + "/" + set.length + "  ·  ← →" : "");
+  };
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const group = a.closest("[data-gallery]");
+    set = group ? [...group.querySelectorAll("a.zoom")] : [a];
+    i = set.indexOf(a);
+    show();
+    d.showModal();
+  }));
+  d.addEventListener("click", () => d.close());
+  d.addEventListener("keydown", e => {
+    if (set.length < 2) return;
+    if (e.key === "ArrowRight") { i = (i + 1) % set.length; show(); }
+    if (e.key === "ArrowLeft")  { i = (i - 1 + set.length) % set.length; show(); }
+  });
+})();
+</script>

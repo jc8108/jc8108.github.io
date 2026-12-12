@@ -1,0 +1,619 @@
+# Labs: short cards for retired boxes, not full walkthroughs.
+# draft: true -> visible only in `hugo server` (DRAFT badge). Delete the line to publish.
+# Only retired content: HTB retired machines/Sherlocks/challenges, CyberDefenders
+# retired labs, TryHackMe rooms marked retired or networks taken offline (Throwback).
+# Never exam or course material. No flags; box creds/hashes in screenshots are fine.
+#
+# slug:   the box name as it appears in the platform URL (used for the link and share card)
+# solve:  your solve number from the HTB share card
+# shots:  your own screenshots in static/labs/shots/ (first one shows on the card; click to page through all)
+# The round icon is picked up automatically from static/labs/icons/<slug>.webp
+
+labs:
+  - name: Access
+    slug: access
+    solve: 10496
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Anonymous FTP holds an Access database backup and a password-protected zip"
+      - "A password from the database opens the zip; the mailbox inside gives a login for Telnet"
+      - "Saved Administrator credentials on the box (runas /savecred) run commands as admin"
+    attack: ["T1078", "T1552.001", "T1021"]
+    defender:
+      - "Anonymous FTP sessions pulling files at all"
+      - "Telnet (23) enabled and accepting logons"
+      - "4648 explicit-credential logons from runas using saved credentials"
+
+  - name: Active
+    slug: active
+    solve: 13244
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Anonymous SMB access to a Replication share mirroring SYSVOL"
+      - "Groups.xml holds a GPP cpassword for SVC_TGS, decrypted with the published AES key"
+      - "Kerberoast the Administrator account, crack it, then psexec"
+    attack: ["T1552.006", "T1558.003", "T1569.002"]
+    defender:
+      - "5145 share access to Groups.xml or other GPP files"
+      - "4769 service tickets with RC4 (0x17) for a privileged account's SPN"
+      - "7045 service installs named like PSEXESVC"
+
+  - name: Analytics
+    slug: analytics
+    solve: 2728
+    shots:
+      - { src: "analytics-01.webp", alt: "linPEAS container checks: the shell is inside Docker" }
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "Metabase pre-auth RCE (CVE-2023-38646) gives a shell inside its Docker container"
+      - "Environment variables in the container hold SSH credentials for the host user"
+      - "Ubuntu OverlayFS privilege escalation (GameOver(lay)) to root"
+    attack: ["T1190", "T1552.001", "T1068"]
+    defender:
+      - "Requests to Metabase setup endpoints (/api/setup/validate) after setup is complete"
+      - "The Java process spawning a shell"
+      - "unshare creating user namespaces on a host that never does that"
+
+  - name: Arctic
+    slug: arctic
+    solve: 10880
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Adobe ColdFusion 8 on port 8500 with a known file upload RCE"
+      - "Upload a JSP shell through the FCKeditor connector (CVE-2009-2265), shell as tolis, the account ColdFusion runs as"
+      - "Unpatched Server 2008 R2: MS10-059 (Chimichurri) to SYSTEM"
+    attack: ["T1190", "T1505.003", "T1068"]
+    defender:
+      - "POSTs to the FCKeditor upload connector in web logs"
+      - "The ColdFusion process spawning cmd.exe"
+      - "Missing years of patches on an internet-facing server"
+
+  - name: Bashed
+    slug: bashed
+    solve: 24189
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "Directory brute force finds a developer's web shell (phpbash) left in /dev"
+      - "www-data can sudo as scriptmanager with no password"
+      - "A root cron job runs Python scripts from a folder scriptmanager can write to"
+    attack: ["T1505.003", "T1548.003", "T1053.003"]
+    defender:
+      - "The web server user running sudo"
+      - "Root cron jobs executing files that a low-privilege user can modify"
+
+  - name: Bastard
+    slug: bastard
+    solve: 9592
+    platform: HTB
+    os: Windows
+    difficulty: Medium
+    draft: true
+    path:
+      - "Drupal 7 with a known unauthenticated RCE"
+      - "Shell as the IIS user"
+      - "Unpatched Server 2008 R2: kernel exploit to SYSTEM"
+    attack: ["T1190", "T1068"]
+    defender:
+      - "Odd POST bodies to Drupal endpoints in IIS logs"
+      - "w3wp.exe spawning cmd.exe or powershell.exe"
+
+  - name: Bastion
+    slug: bastion
+    solve: 13257
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Guest SMB access to a Backups share holding a full Windows backup (VHD)"
+      - "Mount the VHD, pull SAM and SYSTEM, crack a user hash, SSH in"
+      - "mRemoteNG's config file stores the Administrator password, reversibly encrypted"
+    attack: ["T1003.002", "T1555", "T1021.004"]
+    defender:
+      - "Guest sessions reading multi-GB files from a share"
+      - "OpenSSH logons to a Windows server"
+      - "Access to confCons.xml by anything other than mRemoteNG"
+
+  - name: Busqueda
+    slug: busqueda
+    solve: 7456
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "Searchor 2.4.0 passes user input to eval(): command injection, shell as svc"
+      - "Credentials in a .git config are reused for svc's sudo"
+      - "A sudo-allowed checkup script calls ./full-checkup.sh by relative path, so run it from a folder holding your own"
+    attack: ["T1190", "T1552.001", "T1548.003"]
+    defender:
+      - "The Python web app spawning a shell"
+      - "sudo running a script from the user's current directory"
+
+  - name: Devel
+    slug: devel
+    solve: 28580
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Anonymous FTP is writable and points at the IIS web root"
+      - "Upload an ASPX shell, browse to it, shell as the IIS app pool"
+      - "Unpatched Windows 7: kernel exploit to SYSTEM"
+    attack: ["T1105", "T1505.003", "T1068"]
+    defender:
+      - "Anonymous FTP uploads into a web root"
+      - "New .aspx files appearing in wwwroot"
+      - "w3wp.exe spawning cmd.exe"
+
+  - name: Escape
+    slug: escape
+    solve: 2741
+    shots:
+      - { src: "escape-01.webp", alt: "The SQL Server procedures PDF from the guest-readable share" }
+      - { src: "escape-02.webp", alt: "Logging in to MSSQL with the guest credentials" }
+      - { src: "escape-03.webp", alt: "Metasploit mssql_ntlm_stealer forcing xp_dirtree to the attacker" }
+      - { src: "escape-04.webp", alt: "Responder listening for the coerced authentication" }
+      - { src: "escape-05.webp", alt: "NetNTLMv2 hash captured for sql_svc" }
+      - { src: "escape-06.webp", alt: "Cracking the sql_svc hash" }
+      - { src: "escape-07.webp", alt: "WinRM as sql_svc" }
+      - { src: "escape-08.webp", alt: "SQL Server logs folder holding ERRORLOG.BAK" }
+      - { src: "escape-09.webp", alt: "The error log: a failed logon where a password was typed as the username" }
+      - { src: "escape-10.webp", alt: "WinRM as Ryan.Cooper" }
+      - { src: "escape-11.webp", alt: "PowerUp checks as Ryan.Cooper" }
+      - { src: "escape-12.webp", alt: "Certify flagging the UserAuthentication template: ENROLLEE_SUPPLIES_SUBJECT" }
+      - { src: "escape-13.webp", alt: "Certipy auth with the forged Administrator certificate fails on clock skew" }
+      - { src: "escape-14.webp", alt: "Syncing time with the DC" }
+      - { src: "escape-15.webp", alt: "Certipy retrieves the Administrator NT hash" }
+      - { src: "escape-16.webp", alt: "psexec with the Kerberos ticket" }
+    platform: HTB
+    os: Windows
+    difficulty: Medium
+    draft: true
+    path:
+      - "Guest access to an SMB share holds a PDF with MSSQL credentials"
+      - "MSSQL xp_dirtree forces the SQL service to authenticate to Responder; NetNTLMv2 hash captured and cracked"
+      - "WinRM as sql_svc; a SQL error log shows a user typed their password into the username field"
+      - "Certify finds a certificate template that lets the requester set any subject (ESC1)"
+      - "Request a certificate as Administrator, PKINIT for a TGT with Rubeus, then the NT hash"
+    attack: ["T1135", "T1187", "T1110.002", "T1552.001", "T1649", "T1550.003"]
+    defender:
+      - "SQL server making outbound SMB (445) connections to a non-server host: Sysmon 3 or firewall logs"
+      - "On the CA: 4886/4887 where the requester differs from the subject in the issued certificate"
+      - "4768 TGT requests with certificate fields filled in (PKINIT) for a privileged account"
+
+  - name: Forest
+    slug: forest
+    solve: 11604
+    shots:
+      - { src: "forest-01.webp", alt: "enum4linux against the domain controller" }
+      - { src: "forest-02.webp", alt: "Anonymous RPC user enumeration, including svc-alfresco" }
+      - { src: "forest-03.webp", alt: "AS-REP roasting: svc-alfresco has no pre-auth" }
+      - { src: "forest-04.webp", alt: "Cracking the AS-REP hash" }
+      - { src: "forest-05.webp", alt: "WinRM as svc-alfresco" }
+      - { src: "forest-06.webp", alt: "BloodHound path: Account Operators to Exchange Windows Permissions to the domain" }
+      - { src: "forest-07.webp", alt: "Adding svc-alfresco to Exchange Windows Permissions" }
+      - { src: "forest-08.webp", alt: "Granting DCSync rights with PowerView" }
+      - { src: "forest-09.webp", alt: "secretsdump of the domain" }
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Anonymous RPC/LDAP lists domain users, including a service account"
+      - "svc-alfresco doesn't require Kerberos pre-auth: AS-REP roast and crack"
+      - "WinRM shell; BloodHound shows Account Operators → Exchange Windows Permissions → WriteDacl on the domain"
+      - "Add self to Exchange Windows Permissions and grant DCSync rights"
+      - "secretsdump the domain, pass-the-hash as Administrator"
+    attack: ["T1087.002", "T1558.004", "T1098", "T1222.001", "T1003.006", "T1550.002"]
+    defender:
+      - "4768 with pre-authentication type 0 and RC4 (0x17) encryption"
+      - "4756 / 4728 group membership changes on Exchange or other privileged groups"
+      - "4662 replication GUIDs requested by an account that isn't a domain controller"
+
+  - name: Grandpa
+    slug: grandpa
+    solve: 15901
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "IIS 6.0 with WebDAV: buffer overflow in ScStoragePathFromUrl (CVE-2017-7269)"
+      - "Shell as Network Service"
+      - "Unpatched Server 2003: Metasploit's exploit suggester flags MS14-070 / MS14-058 (Churrasco token kidnapping also works) to SYSTEM"
+    attack: ["T1190", "T1068", "T1134"]
+    defender:
+      - "PROPFIND requests with very long If: headers in IIS logs"
+      - "w3wp.exe crashing or spawning cmd.exe"
+
+  - name: Granny
+    slug: granny
+    solve: 15322
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "IIS 6.0 WebDAV allows PUT and MOVE"
+      - "PUT a shell as .txt, MOVE it to .aspx, browse to it"
+      - "Unpatched Server 2003: local exploit to SYSTEM"
+    attack: ["T1505.003", "T1068"]
+    defender:
+      - "WebDAV PUT followed by MOVE to an executable extension"
+      - "w3wp.exe spawning cmd.exe"
+
+  - name: Inject
+    slug: inject
+    solve: 9143
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "Path traversal in /show_image reads files, including the app's pom.xml"
+      - "Spring Cloud Function SpEL injection (CVE-2022-22963) gives a shell"
+      - "Credentials in a Maven settings.xml move you to the next user"
+      - "A root cron job runs every Ansible playbook in a folder that user can write to"
+    attack: ["T1083", "T1190", "T1552.001", "T1053.003"]
+    defender:
+      - "../ sequences in image request parameters"
+      - "spring.cloud.function.routing-expression headers in web traffic"
+      - "ansible-playbook running YAML files owned by a non-admin user"
+
+  - name: Jeeves
+    slug: jeeves
+    solve: 7670
+    platform: HTB
+    os: Windows
+    difficulty: Medium
+    draft: true
+    path:
+      - "Unauthenticated Jenkins on a high port; the Groovy script console runs commands"
+      - "A KeePass database in the user's Documents cracks open"
+      - "It holds the Administrator NTLM hash: pass-the-hash"
+      - "The root flag hides in an NTFS alternate data stream"
+    attack: ["T1059", "T1555.005", "T1550.002", "T1564.004"]
+    defender:
+      - "java.exe (Jenkins) spawning powershell.exe"
+      - "4624 network logons with NTLM for Administrator from an unusual source"
+      - ".kdbx files being copied off a host"
+
+  - name: Keeper
+    slug: keeper
+    solve: 1235
+    shots:
+      - { src: "keeper-01.webp", alt: "Request Tracker ticket about a KeePass crash dump" }
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "Request Tracker still uses its default admin login"
+      - "A user's initial password sits in their RT profile: SSH in"
+      - "A KeePass crash dump leaks the master password (CVE-2023-32784)"
+      - "The database holds a PuTTY key for root"
+    attack: ["T1078.001", "T1552.001", "T1555.005", "T1021.004"]
+    defender:
+      - "Successful logins with vendor default credentials"
+      - "Memory dumps of password managers sitting in home directories"
+      - "SSH key logons as root"
+
+  - name: MonitorsTwo
+    slug: monitorstwo
+    solve: 6150
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "Cacti 1.2.22 unauthenticated command injection (CVE-2022-46169), shell in a container"
+      - "SUID capsh gives root inside the container; database credentials in the entrypoint script"
+      - "Crack a user's bcrypt hash from the Cacti database, SSH to the host"
+      - "Docker CVE-2021-41091: set SUID on bash from the container, run it from the host"
+    attack: ["T1190", "T1548.001", "T1110.002", "T1611"]
+    defender:
+      - "remote_agent.php requests with a spoofed X-Forwarded-For: 127.0.0.1"
+      - "New SUID binaries"
+      - "Host users executing files under /var/lib/docker/overlay2"
+
+  - name: Monteverde
+    slug: monteverde
+    solve: 7780
+    shots:
+      - { src: "monteverde-01.webp", alt: "enum4linux against the domain controller" }
+      - { src: "monteverde-02.webp", alt: "RPC user enumeration" }
+      - { src: "monteverde-03.webp", alt: "Checking for AS-REP roastable users: none" }
+      - { src: "monteverde-04.webp", alt: "azure.xml in mhope's share holds a password" }
+      - { src: "monteverde-05.webp", alt: "WinRM as mhope" }
+      - { src: "monteverde-06.webp", alt: "mhope is in Azure Admins" }
+      - { src: "monteverde-07.webp", alt: "Azure AD Connect installed on the host" }
+      - { src: "monteverde-08.webp", alt: "Connecting to the local ADSync database" }
+      - { src: "monteverde-09.webp", alt: "AD Connect credential extraction script" }
+      - { src: "monteverde-10.webp", alt: "AdDecrypt recovers the sync account credentials" }
+    platform: HTB
+    os: Windows
+    difficulty: Medium
+    draft: true
+    path:
+      - "RPC lists domain users; a password spray finds an account using its username as its password"
+      - "An azure.xml in a users share holds another user's password: WinRM"
+      - "That user is in Azure Admins and can read the Azure AD Connect database"
+      - "Decrypt the stored sync credentials: domain administrator"
+    attack: ["T1087.002", "T1110.003", "T1552.001", "T1555"]
+    defender:
+      - "4625/4771 failures across many accounts from one source: password spray"
+      - "Connections to the ADSync database by anything other than the sync service"
+      - "Logons by the sync account outside the sync server"
+
+  - name: Netmon
+    slug: netmon
+    solve: 23481
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Anonymous FTP exposes the whole C: drive"
+      - "An old PRTG config backup holds a previous admin password; the current one follows the same pattern"
+      - "PRTG notification command injection (CVE-2018-9276) runs as SYSTEM"
+    attack: ["T1552.001", "T1078", "T1059"]
+    defender:
+      - "Anonymous FTP reading ProgramData"
+      - "PRTG notification settings changed to run a program"
+      - "The PRTG service creating users or spawning cmd.exe"
+
+  - name: Nibbles
+    slug: nibbles
+    solve: 22883
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "An HTML comment points to a hidden /nibbleblog/ directory"
+      - "Weak admin password, then Nibbleblog's image plugin uploads PHP (CVE-2015-6967)"
+      - "sudo with no password on a script in a folder the user can write to"
+    attack: ["T1078", "T1505.003", "T1548.003"]
+    defender:
+      - "PHP files uploaded to a plugin directory"
+      - "sudo running a script owned by the calling user"
+
+  - name: Optimum
+    slug: optimum
+    solve: 22484
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Rejetto HttpFileServer 2.3 with remote command execution (CVE-2014-6287)"
+      - "Shell as a local user"
+      - "Unpatched Server 2012 R2: kernel exploit to SYSTEM"
+    attack: ["T1190", "T1068"]
+    defender:
+      - "HFS search requests containing %00{.exec|"
+      - "hfs.exe spawning powershell.exe"
+
+  - name: Pilgrimage
+    slug: pilgrimage
+    solve: 2327
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "An exposed .git directory gives the site's source code"
+      - "ImageMagick arbitrary file read (CVE-2022-44268) leaks the SQLite database with a user's password: SSH"
+      - "A root script runs binwalk on uploaded files; binwalk path traversal (CVE-2022-4510) to root"
+    attack: ["T1190", "T1005", "T1552.001", "T1068"]
+    defender:
+      - "GET requests for /.git/ paths in web logs"
+      - "binwalk or ImageMagick spawning shells"
+
+  - name: Precious
+    slug: precious
+    solve: 15771
+    shots:
+      - { src: "precious-01.webp", alt: "Hosting a page for the app to fetch" }
+      - { src: "precious-02.webp", alt: "The URL-to-PDF web app" }
+      - { src: "precious-03.webp", alt: "exiftool: the PDF was generated by pdfkit v0.8.6" }
+      - { src: "precious-04.webp", alt: "The command injection request" }
+      - { src: "precious-05.webp", alt: "Reverse shell caught" }
+      - { src: "precious-06.webp", alt: "Building a Meterpreter payload" }
+      - { src: "precious-07.webp", alt: "First download attempt: permission denied" }
+      - { src: "precious-08.webp", alt: "Download to a writable folder and run it" }
+      - { src: "precious-09.webp", alt: "Bundler config in ruby's home holds henry's password" }
+      - { src: "precious-10.webp", alt: "SSH in as henry" }
+      - { src: "precious-11.webp", alt: "sudo -l: henry can run update_dependencies.rb as root" }
+      - { src: "precious-12.webp", alt: "The script YAML-loads dependencies.yml from the current folder" }
+      - { src: "precious-13.webp", alt: "Malicious dependencies.yml gadget calling netcat" }
+      - { src: "precious-14.webp", alt: "Running it with sudo: code runs as root" }
+      - { src: "precious-15.webp", alt: "Root shell caught" }
+    platform: HTB
+    os: Linux
+    difficulty: Easy
+    draft: true
+    path:
+      - "A URL-to-PDF app; exiftool on the output shows pdfkit v0.8.6"
+      - "pdfkit command injection (CVE-2022-25765) in the URL gives a shell as ruby"
+      - "A Bundler config file holds the next user's password"
+      - "sudo runs a Ruby script that YAML-loads dependencies.yml from the current folder: deserialization to root"
+    attack: ["T1190", "T1552.001", "T1548.003"]
+    defender:
+      - "The Ruby web process spawning a shell"
+      - "sudo running a script that reads files from the caller's current directory"
+
+  - name: Querier
+    slug: querier
+    solve: 4633
+    platform: HTB
+    os: Windows
+    difficulty: Medium
+    draft: true
+    path:
+      - "An Excel macro in a public SMB share has MSSQL credentials"
+      - "xp_dirtree to Responder captures the SQL service hash; crack it"
+      - "As the service account, enable xp_cmdshell for a shell"
+      - "PowerUp finds cached GPP credentials for Administrator"
+    attack: ["T1552.001", "T1187", "T1110.002", "T1552.006"]
+    defender:
+      - "SQL server making outbound SMB connections"
+      - "xp_cmdshell being enabled (sp_configure) in SQL logs"
+      - "sqlservr.exe spawning cmd.exe"
+
+  - name: Sauna
+    slug: sauna
+    solve: 12902
+    shots:
+      - { src: "sauna-01.webp", alt: "nmap: a domain controller with IIS" }
+      - { src: "sauna-02.webp", alt: "Anonymous LDAP dump of the domain" }
+      - { src: "sauna-03.webp", alt: "Username wordlist built from staff names" }
+      - { src: "sauna-04.webp", alt: "Kerbrute confirming two valid usernames" }
+      - { src: "sauna-05.webp", alt: "AS-REP roasting fsmith" }
+      - { src: "sauna-06.webp", alt: "Cracking the AS-REP hash" }
+      - { src: "sauna-07.webp", alt: "winPEAS finds AutoLogon credentials" }
+      - { src: "sauna-08.webp", alt: "Local exploit suggester results" }
+      - { src: "sauna-09.webp", alt: "The real account name is svc_loanmgr, not svc_loanmanager" }
+      - { src: "sauna-10.webp", alt: "WinRM as svc_loanmgr" }
+      - { src: "sauna-11.webp", alt: "BloodHound: svc_loanmgr can DCSync" }
+      - { src: "sauna-12.webp", alt: "secretsdump via Metasploit" }
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Staff names on the company website → username wordlist (Kerbrute confirms fsmith)"
+      - "fsmith doesn't require pre-auth: AS-REP roast and crack"
+      - "WinRM shell; winPEAS finds AutoLogon credentials in the registry"
+      - "The AutoLogon account name differs slightly from the real one (svc_loanmgr), which has DCSync rights"
+      - "secretsdump, pass-the-hash as Administrator"
+    attack: ["T1589.003", "T1558.004", "T1552.002", "T1003.006", "T1550.002"]
+    defender:
+      - "Burst of 4768 failures with 0x6 (unknown user) from one source: username enumeration"
+      - "4768 with pre-authentication type 0 for a user account"
+      - "4662 replication requests from a service account, not a DC"
+
+  - name: SecNotes
+    slug: secnotes
+    solve: 6171
+    platform: HTB
+    os: Windows
+    difficulty: Medium
+    draft: true
+    path:
+      - "Second-order SQL injection in the signup form shows every user's notes"
+      - "One note holds SMB credentials; the share is the web root of a second site"
+      - "Write a PHP shell to the share, browse to it"
+      - "WSL bash history contains the Administrator password"
+    attack: ["T1190", "T1505.003", "T1552.003"]
+    defender:
+      - "5145 writes of script files into a share that backs a web root"
+      - "bash.exe or wsl.exe on a server"
+      - "Admin logons right after a web shell appears"
+
+  - name: Timelapse
+    slug: timelapse
+    solve: 9274
+    platform: HTB
+    os: Windows
+    difficulty: Easy
+    draft: true
+    path:
+      - "Anonymous SMB share holds a zipped WinRM backup; crack the zip, then the PFX inside"
+      - "Certificate auth to WinRM over HTTPS (5986)"
+      - "PowerShell history holds a service account's password"
+      - "That account is a LAPS reader: read the local Administrator password"
+    attack: ["T1552.004", "T1110.002", "T1552.003", "T1078.002"]
+    defender:
+      - "4662 reads of ms-Mcs-AdmPwd (with attribute auditing on)"
+      - "WinRM HTTPS logons with client certificates"
+      - "Credentials in ConsoleHost_history.txt"
+
+  - name: Reveal
+    platform: CyberDefenders
+    os: Windows
+    difficulty: Easy
+    link: "https://cyberdefenders.org/blueteam-ctf-challenges/reveal/"
+    draft: true
+    path:
+      - "Memory dump of a workstation the SIEM flagged; Volatility identifies Windows 10 x64"
+      - "Process list: powershell.exe with a hidden window, parent of net.exe"
+      - "Command lines show net use mapping a WebDAV share on 45.9.74[.]32:8888"
+      - "rundll32 then loads 3435.dll straight from that share"
+      - "Network connections confirm outbound traffic from the infected host"
+    attack: ["T1059.001", "T1564.003", "T1218.011", "T1071.001"]
+    defender:
+      - "4688 / Sysmon 1: powershell.exe -windowstyle hidden followed by net use to an external IP"
+      - 'rundll32.exe loading a DLL from a UNC path (\\host@port\DavWWWRoot)'
+      - "WebClient service starting and outbound WebDAV (HTTP) to a non-corporate host"
+
+  - name: Throwback
+    slug: throwback
+    platform: TryHackMe
+    os: Windows AD network
+    difficulty: 3 domains
+    draft: true
+    shots:
+      - { src: "throwback-01.webp", alt: "The Throwback network: three domains behind one firewall" }
+      - { src: "throwback-02.webp", alt: "pfSense login on Throwback-FW01" }
+      - { src: "throwback-03.webp", alt: "Default admin creds: Diagnostics command prompt runs as root" }
+      - { src: "throwback-04.webp", alt: "login.log on the firewall leaks a user's NTLM hash" }
+      - { src: "throwback-05.webp", alt: "The mail portal prints guest credentials on the login page" }
+      - { src: "throwback-06.webp", alt: "Phish from a compromised inbox: \"AnyConnect update\" with an .exe attached" }
+      - { src: "throwback-07.webp", alt: "Meterpreter on Throwback-WS01 as BlaireJ" }
+      - { src: "throwback-08.webp", alt: "Password spray against the mail portal: five more inboxes" }
+      - { src: "throwback-09.webp", alt: "A Timekeep password-reset link with the username and new password in the URL" }
+      - { src: "throwback-10.webp", alt: "Verbose upload error says exactly which file type is allowed" }
+      - { src: "throwback-11.webp", alt: "Macro-laced Timesheet.xlsm accepted for \"review\"" }
+      - { src: "throwback-12.webp", alt: "Session on Throwback-TIME as Administrator" }
+      - { src: "throwback-13.webp", alt: "Responder catches PetersJ's NTLMv2 via LLMNR poisoning" }
+      - { src: "throwback-14.webp", alt: "AutoLogon credentials for BlaireJ on Throwback-PROD" }
+      - { src: "throwback-15.webp", alt: "Chisel reverse SOCKS tunnel out of PROD" }
+      - { src: "throwback-16.webp", alt: "proxychains nmap reaching the internal DC" }
+      - { src: "throwback-17.webp", alt: "AS-REP roasting FoxxR through the tunnel" }
+      - { src: "throwback-18.webp", alt: "Domain password spray lands JeffersD on DC01" }
+      - { src: "throwback-19.webp", alt: "backup_notice.txt hands over the backup account password" }
+      - { src: "throwback-20.webp", alt: "backup has DCSync rights: secretsdump of THROWBACK.local" }
+      - { src: "throwback-21.webp", alt: "Bidirectional trust to corporate.local" }
+      - { src: "throwback-22.webp", alt: "OSINT: credentials removed from a GitHub commit, still in the history" }
+      - { src: "throwback-23.webp", alt: "Token impersonation to SYSTEM on CORP-ADT01" }
+      - { src: "throwback-24.webp", alt: "Harvested emails checked against the breach database: one hit" }
+      - { src: "throwback-25.webp", alt: "Guest credentials emailed in plain text" }
+      - { src: "throwback-26.webp", alt: "TBService: Enterprise and Schema Admin in TBSECURITY.local" }
+      - { src: "throwback-27.webp", alt: "Every host compromised" }
+    path:
+      - "Firewall (pfSense) on default creds, running as root: command shell from the web UI, and a cracked NTLM hash from its login log"
+      - "Mail portal: guest creds on the login page, then the cracked user's inbox; a fake AnyConnect update .exe sent to the address book lands a shell on WS01"
+      - "Spraying the mail portal with the address book opens five more inboxes, one holding a Timekeep password-reset link with no token"
+      - "Reset the password, upload the macro .xlsm the error message asked for: Administrator on Throwback-TIME"
+      - "LLMNR poisoning from inside catches an NTLMv2 hash; cracked, it opens PROD, where AutoLogon creds give a local admin"
+      - "Chisel SOCKS tunnel from PROD to the internal DC; AS-REP roast and Kerberoast, and the SQL service account dumps every domain user from the Timekeep DB"
+      - "Domain spray lands a user on DC01; a plaintext backup notice gives an account with DCSync rights; secretsdump and cracking yield a Domain Admin"
+      - "Bidirectional trust into corporate.local; creds from a GitHub commit open CORP-ADT01, and token impersonation gives SYSTEM"
+      - "Harvested emails checked against a breach database reach the third domain (TBSECURITY), where a Kerberoasted service account is Enterprise Admin"
+    attack: ["T1078.001", "T1552.001", "T1566.001", "T1110.003", "T1204.002", "T1557.001", "T1552.002", "T1572", "T1558.004", "T1558.003", "T1003.006", "T1482", "T1134.001", "T1593.003"]
+    defender:
+      - "pfSense admin logins from the WAN side and hits on diag_command.php / diag_edit.php in the web server logs"
+      - "One source failing logons across many accounts: mail-portal auth failures, then 4625 / 4771 bursts on the DC"
+      - "Executable attachments sent between internal mailboxes; Excel spawning a shell after Timesheet.xlsm (Sysmon 1)"
+      - "LLMNR / NBT-NS answers from a host that isn't a DNS server, followed by NTLM logons from the same box"
+      - "4768 with pre-auth type 0 and 4769 RC4 service tickets for SQLService / TBService"
+      - "4662 directory replication (DS-Replication-Get-Changes) by a non-DC account: DCSync"
+      - "certutil -urlcache pulling chisel.exe / mimikatz.exe, and long-lived outbound connections to port 8000"
