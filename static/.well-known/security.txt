@@ -1,0 +1,7 @@
+# Security contact for jcsec.dev (RFC 9116)
+# Update "Expires" before it passes; it must stay less than a year out.
+
+Contact: mailto:jcurry8108@gmail.com
+Expires: 2027-11-30T23:59:59Z
+Preferred-Languages: en
+Canonical: https://jcsec.dev/.well-known/security.txt

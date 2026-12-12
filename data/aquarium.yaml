@@ -1,0 +1,280 @@
+# Aquarium: phishing pages seen in the wild.
+# draft: true  -> shows only in `hugo server` (with a DRAFT badge), never on the live site.
+#                 Delete the line once you have reviewed and rewritten an entry.
+# Rules for new entries:
+#   - Defang every domain: example[.]com, hxxps://
+#   - Replace tokens, IDs and anything per-target with <placeholders>
+#   - No victim, client, or compromised-sender names in text or images
+#   - Images live in static/aquarium/ (cropped, no address bar or taskbar)
+
+groups:
+  - id: device-code
+    title: Device-code phishing
+    tagline: "Phishing that never asks for a password"
+    cover: "21.webp"
+    blurb: >-
+      The page never asks for a password. It shows a short code and sends the
+      victim to Microsofts real device login page. That hands the attacker a 
+      token for the victims account. If you have ever logged into Netflix on your TV with
+      a code Netflix gives you, this is like that except it's the attackers device not
+      your TV.  
+    attack: ["T1566.002", "T1528"]
+
+    tanks:
+      - name: "Insurance policy behind a fake robot check"
+        draft: true
+        lure: "OneDrive share of an \"Allstate_Insurance_Policy\" PDF"
+        domain: "secured-accessing-document-review-<random>.heaavytechhills88.workers[.]dev"
+        hosting: "Cloudflare Workers"
+        chain:
+          - "SmartScreen warning on the domain"
+          - "\"I'm not a robot\" button"
+          - "Page generates a one-time code with a 10-minute countdown"
+          - "\"Verify your identity\" opens Microsoft's real device login"
+        tells:
+          - "The code expires on a timer to rush the victim"
+          - "Already flagged by SmartScreen"
+          - "Cloudflare workers"
+          - "Document entices the victim"
+        images:
+          - { src: "28.webp", step: "SmartScreen block (bypassed)", alt: "Microsoft Defender SmartScreen warning for the workers.dev domain" }
+          - { src: "29.webp", step: "Robot check", alt: "Fake OneDrive 'Confirm it's really you' page with an I'm not a robot button" }
+          - { src: "30.webp", step: "Code generated", alt: "Same page showing a one-time verification code valid for 9:56" }
+
+      - name: "Subpoena from a law firm"
+        draft: true
+        lure: "\"Subpoena Document shared with you\" under a law firm's name"
+        domain: "dev-<hex>.palofloral[.]com/<token>"
+        hosting: "Subdomain on a registered domain"
+        chain:
+          - "Code is shown before the victim does anything"
+          - "\"Verify & open document\" opens Microsoft's device login in a pop-up"
+        tells:
+          - "Unusual UI and language"
+          - "Brand impersonation and fake logos"
+          - "Document scares or worries victim"
+          - "Domain is unrelated, likely attacker compromised site"
+        images:
+          - { src: "25.webp", step: "Code page", alt: "Fake OneDrive subpoena page with a one-time access code; law firm name redacted" }
+          - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
+
+      - name: "Q2 report on SharePoint"
+        draft: true
+        lure: "SharePoint share of \"Q2_Report_2026.pdf\""
+        domain: "catsgoods[.]com/<numeric-id>"
+        hosting: "Registered domain"
+        chain:
+          - "Blurred document behind the code panel to makes document seem real"
+          - "Four numbered steps walk the victim through the device login"
+        tells:
+          - "Security warnings to make it seem legit"
+          - "Initial domain is unrelated, likely attacker compromised site"
+        images:
+          - { src: "22.webp", step: "Code page", alt: "Fake SharePoint page over a blurred document showing a verification code" }
+          - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
+
+      - name: "DocuSign: verify to sign"
+        draft: true
+        lure: "DocuSign document waiting for a signature"
+        domain: "<random>.<account>.workers[.]dev"
+        hosting: "Cloudflare Workers"
+        chain:
+          - "Copy the code"
+          - "\"Continue to Microsoft\" opens the device login"
+        tells:
+          - "DocuSign branding but it asks you to verify with Microsoft while hosted with Cloudflare"
+          - "Identical code box and two-step layout to the voicemail lure"
+        images:
+          - { src: "21.webp", step: "Code page", alt: "Fake DocuSign 'Verify to sign' page with a verification code" }
+          - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
+
+      - name: "Voicemail notification"
+        draft: true
+        lure: "New voicemail, \"Voicemail_Message.mp3\""
+        domain: "<random>.<account>.workers[.]dev"
+        hosting: "Cloudflare Workers"
+        chain:
+          - "Copy the code"
+          - "\"Continue to Microsoft\" opens the device login"
+        tells:
+          - "Identical code box and two-step layout to the DocuSign lure"
+          - "A missed call introduces urgency"
+        images:
+          - { src: "20.webp", step: "Code page", alt: "Fake Microsoft 365 voicemail page with a verification code" }
+          - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
+
+      - name: "NDA ready for review"
+        draft: true
+        lure: "Non-disclosure agreement waiting for review and signature"
+        domain: "docu-sign-doc.sync-auto.workers[.]dev/app"
+        hosting: "Cloudflare Workers"
+        chain:
+          - "Attacker provides step by step instructions to victim"
+          - "Microsoft's real device login opens in a pop-up beside the lure"
+        tells:
+          - "Fake \"Verify identity, Review, Sign\" progress bar"
+          - "Document introduces urgency and fear"
+        images:
+          - { src: "15.webp", step: "Lure + real Microsoft pop-up", alt: "NDA lure page next to Microsoft's genuine 'Enter code to allow access' pop-up" }
+
+  - id: chains
+    title: Lure chains
+    tagline: "An important document sets the bait and reels the victim into a fake login page."
+    cover: "05.webp"
+    blurb: >-
+      The first click lands somewhere trustworthy which bypasses email filters and 
+      gives credibility to their request. Taking the bait redirects the user to a 
+      second page where attackers ask for credentials. Never go to a second location.
+    attack: ["T1566.002", "T1204.001", "T1056.003"]
+    tanks:
+      - name: "Hospital \"secure document\" on systeme.io"
+        draft: true
+        lure: "Encrypted document sent by a named person at a hospital"
+        domain: "merrittrust[.]club/<org-name> → <org-name>.mqelec[.]com/<path>/"
+        hosting: "systeme.io page builder then a registered domain"
+        chain:
+          - "\"Click Here To Continue\" - this is the redirect"
+          - "Opens a fake o365 login page at a different domain"
+        tells:
+          - "Built around a real organization's name and logo (redacted here)"
+          - "\"Powered by systeme.io\" which is free/low cost web hosting"
+          - "Illegitimate login page"
+          - "Encrypted documents seem important"
+          - "Bad UI for the document page"
+        images:
+          - { src: "18.webp", step: "Lure on systeme.io", alt: "systeme.io landing page with organization name, logo and sender redacted" }
+          - { src: "19.webp", step: "Credential page", alt: "Microsoft sign-in clone reached from the landing page" }
+
+      - name: "Taskade doc to an Outlook sign-in"
+        draft: true
+        lure: "\"You've received (4) new documents\" from a named sender"
+        domain: "taskade[.]com/d/<id> → <random>.csmisoluttions[.]com/?<param>=<base64>"
+        hosting: "Taskade shared page, then a registered domain"
+        chain:
+          - "Shared Taskade doc with a \"Click here to view document\" link"
+          - "Sign-in clone \"to continue to Outlook\""
+        tells:
+          - "Typosquatted domain: \"soluttions\""
+          - "The base64 parameter decodes to https://login.microsoftonline.com/, where victims land afterwards"
+          - "Illegitimate login page"
+          - "Bad UI for the document page"
+          - "Multiple documents introduces urgency and seems important"
+        images:
+          - { src: "17.webp", step: "Lure on Taskade", alt: "Taskade shared document lure; company and sender names redacted" }
+          - { src: "16.webp", step: "Credential page", alt: "Microsoft sign-in clone saying 'to continue to Outlook'" }
+
+      - name: "Adobe document on a Mixpanel page"
+        draft: true
+        lure: "\"YOU HAVE RECEIVED A NEW DOCUMENT\", Adobe-branded"
+        domain: "mixpanel[.]com/public/<id> → lqwia-sharespoin.teknions[.]com/<token>"
+        hosting: "Mixpanel public report page, then a registered domain"
+        chain:
+          - "Public Mixpanel page styled as a document notice"
+          - "\"View document here\" leads to the sign-in clone"
+        tells:
+          - "Subdomain typo: \"sharespoin\""
+          - "Analytics platforms bypass blocks"
+          - "Illegitimate login page"
+          - "Bad UI for the document page"
+        images:
+          - { src: "14.webp", step: "Lure on Mixpanel", alt: "Adobe-branded new document notice hosted on a Mixpanel public page" }
+          - { src: "13.webp", step: "Credential page", alt: "Microsoft sign-in clone on the second hop" }
+
+      - name: "\"Secure message\" on pagedeck"
+        draft: true
+        lure: "Secure document from a law firm (sender redacted)"
+        domain: "were-race-on.pagedeck[.]app/<id> → securedeliveryauth.tbsinvestassetxx[.]sbs/?<params>"
+        hosting: "pagedeck.app, then a .sbs domain"
+        chain:
+          - "\"Secure message loading\" banner with a running clock"
+          - "\"View document here\" leads to the sign-in clone"
+        tells:
+          - "Fake reference number and status code to look official"
+          - "Tells the victim to sign in with \"your receiving email\""
+          - "Illegitimate login page"
+        images:
+          - { src: "09.webp", step: "Lure on pagedeck", alt: "pagedeck secure message lure with a fake reference number" }
+          - { src: "10.webp", step: "Credential page", alt: "Microsoft sign-in clone on a .sbs domain" }
+
+      - name: "ShareFile PDF"
+        draft: true
+        lure: "PDF attachment, \"2 Documents.pdf\", with ShareFile branding"
+        domain: "delongsin[.]com/<long-token>"
+        hosting: "Registered domain"
+        chain:
+          - "PDF opens with one big \"Click Here and Print PDF Documents On-line\" button"
+          - "An email-confirmation step, then the sign-in clone"
+        tells:
+          - "The PDF contains no document, only the button"
+          - "Illegitimate login page"
+          - "Bad UI for the document page"
+        images:
+          - { src: "05.webp", step: "PDF attachment", alt: "ShareFile-branded PDF with a single call-to-action button" }
+          - { src: "04.webp", step: "Credential page", alt: "Microsoft sign-in clone reached from the PDF" }
+
+      - name: "Fake document verification on S3"
+        draft: true
+        lure: "\"Microsoft Secure Document Sharing\""
+        domain: "subscribeparty.s3.us-east-1.amazonaws[.]com/newcast.html → <32-hex>.0-360[.]biz/?<params>"
+        hosting: "AWS S3 then a .biz domain"
+        chain:
+          - "Fake \"advanced security verification\" progress screen on S3"
+          - "Redirect to the sign-in clone"
+        tells:
+          - "Bad UI on the document page and low effort "
+          - "Long random hex subdomain on the second hop"
+        images:
+          - { src: "03.webp", step: "Fake verification on S3", alt: "Fake Microsoft Secure Document Sharing verification page on S3" }
+          - { src: "02.webp", step: "Credential page", alt: "Microsoft sign-in clone on a random subdomain" }
+
+  - id: sign-in
+    title: Sign-in clones
+    tagline: "One fake Microsoft sign-in page, many URLs"
+    cover: "12.webp"
+    blurb: >-
+      Copies of the Microsoft 365 sign-in page. The page itself barely changes
+      from kit to kit, so the URL is where the differences are.
+    attack: ["T1056.003", "T1583.001"]
+    tanks:
+      - name: "Microsoft 365 sign-in clone"
+        draft: true
+        images:
+          - { src: "12.webp", alt: "Fake Microsoft 365 sign-in page" }
+        urls:
+          - url: "onebangsearch[.]one/common?key=<token>"
+            note: "Path \"/common\" copies login.microsoftonline.com/common"
+          - url: "domianengltcview[.]com/<long-token>"
+            note: "Reached from a Canva-hosted lure; tab title \"Confirm your information\""
+          - url: "<likely-compromised-site>[.]com/o/?a=<base64>"
+            note: "Sign-in box over a fake OneDrive file list; the base64 parameter carried per-target tracking data (an IP and a user ID)"
+          - url: "smartcontract.nufrabea.org[.]ru/<token>?<hex>"
+            note: "Unrelated subdomain on a .org.ru domain"
+
+  - id: infra
+    title: Infrastructure
+    tagline: "What sits in front of the kit"
+    cover: "23.webp"
+    blurb: >-
+      Tools, gates and infrastructure used for phishing.
+    attack: ["T1608.005", "T1583.006"]
+    tanks:
+      - name: "Athena StealthRoute operator panel"
+        draft: true
+        domain: "open.californiacavalry[.]com"
+        hosting: "Registered domain"
+        tells:
+          - "Login by access token in the format AC=XXXXX-XXXXX-XXXXX-XXXXX"
+          - "\"Token is linked to your Telegram account\": access appears to be sold or managed through Telegram"
+          - "The name suggests a traffic-routing or cloaking service in front of phishing pages"
+        images:
+          - { src: "23.webp", step: "Operator login", alt: "Athena StealthRoute login page asking for an access token linked to Telegram" }
+
+      - name: "\"Verify you are human\" on S3"
+        draft: true
+        domain: "shofhazadomn.s3.eu-west-3.amazonaws[.]com/continue.html"
+        hosting: "AWS S3"
+        tells:
+          - "A Cloudflare-style human check on an S3 page. Here it screens out scanners and makes the next hop feel vetted"
+          - "\"Click Here to Continue\" only after the check passes"
+        images:
+          - { src: "01.webp", step: "Human check", alt: "Verify You Are Human page with a Cloudflare-style check" }

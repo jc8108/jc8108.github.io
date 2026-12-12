@@ -1,5 +1,5 @@
 baseURL = "https://jcsec.dev/"
-languageCode = "en-us"
+locale = "en-us"
 title = "JC Security"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
@@ -18,6 +18,11 @@ disableKinds = ["taxonomy", "term"]
   weight = 1
 
 [[menus.main]]
+  name = "aquarium"
+  url = "/aquarium/"
+  weight = 2
+
+[[menus.main]]
   name = "github"
   url = "https://github.com/jc8108"
-  weight = 2
+  weight = 3

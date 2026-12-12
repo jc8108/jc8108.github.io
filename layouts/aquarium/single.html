@@ -1,0 +1,117 @@
+{{ define "main" }}
+{{ $groups := hugo.Data.aquarium.groups }}
+{{ $g := index (where $groups "id" .Params.group) 0 }}
+{{ $vis := slice }}
+{{ range $g.tanks }}{{ if or hugo.IsServer (not .draft) }}{{ $vis = $vis | append . }}{{ end }}{{ end }}
+
+<p class="crumb"><a href="/aquarium/">~/aquarium</a><span class="muted">/{{ $g.id }}</span></p>
+<section class="hero tank-hero">
+  <h1>{{ $g.title }}</h1>
+  {{ with $g.blurb }}<p class="summary">{{ . }}</p>{{ end }}
+  {{ with $g.attack }}
+  <p class="attack">{{ range . }}<a class="tag" href="https://attack.mitre.org/techniques/{{ replace . "." "/" }}/" target="_blank" rel="noopener" title="View {{ . }} on MITRE ATT&amp;CK">{{ . }} <span aria-hidden="true">&#8599;</span></a>{{ end }}</p>
+  {{ end }}
+  {{ with $g.hunt }}
+  <details class="hunt">
+    <summary><span class="sigil">#</span> {{ .title }}</summary>
+    <pre><code>{{ .query }}</code></pre>
+    {{ with .note }}<p class="muted hunt-note">{{ . }}</p>{{ end }}
+  </details>
+  {{ end }}
+</section>
+
+{{ if gt (len $vis) 1 }}
+<nav class="specimen-strip" aria-label="Specimens">
+  {{ range $i, $t := $vis }}
+    {{ $first := index $t.images 0 }}
+    <a href="#s{{ add $i 1 }}" title="{{ $t.name }}">
+      <img src="/aquarium/{{ $first.src }}" alt="" loading="lazy">
+      <span>{{ $t.name }}</span>
+    </a>
+  {{ end }}
+</nav>
+{{ end }}
+
+{{ range $i, $t := $vis }}
+<article class="specimen" id="s{{ add $i 1 }}">
+  <div class="tank-head">
+    <h2>{{ $t.name }}{{ if $t.draft }} <span class="draft">draft</span>{{ end }}</h2>
+  </div>
+
+  {{ $n := len $t.images }}
+  <ol class="chain chain-{{ $n }}">
+    {{ range $j, $im := $t.images }}
+      {{ $cfg := imageConfig (printf "static/aquarium/%s" $im.src) }}
+      <li>
+        <figure>
+          <a class="zoom" href="/aquarium/{{ $im.src }}" data-step="{{ $im.step }}">
+            <img src="/aquarium/{{ $im.src }}" alt="{{ $im.alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" loading="lazy">
+          </a>
+          {{ with $im.step }}<figcaption>{{ if gt $n 1 }}<span class="step-n">{{ add $j 1 }}</span>{{ end }}{{ . }}</figcaption>{{ end }}
+        </figure>
+      </li>
+    {{ end }}
+  </ol>
+
+  {{ with $t.urls }}
+  <ul class="url-list">
+    {{ range . }}<li><code class="ioc">{{ .url }}</code>{{ with .note }}<span class="muted">{{ . }}</span>{{ end }}</li>{{ end }}
+  </ul>
+  {{ end }}
+
+  {{ if or $t.lure $t.domain $t.hosting $t.chain $t.tells }}
+  <details class="breakdown">
+    <summary>breakdown</summary>
+    <dl class="fields">
+      {{ with $t.lure }}<div><dt>lure</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $t.domain }}<div><dt>url</dt><dd><code class="ioc">{{ . }}</code></dd></div>{{ end }}
+      {{ with $t.hosting }}<div><dt>hosting</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with $t.chain }}<div><dt>chain</dt><dd><ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol></dd></div>{{ end }}
+      {{ with $t.tells }}<div><dt>tells</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+    </dl>
+  </details>
+  {{ end }}
+</article>
+{{ end }}
+
+{{ if not $vis }}<p class="muted">Nothing in this tank yet.</p>{{ end }}
+
+{{ $idx := 0 }}{{ range $k, $x := $groups }}{{ if eq $x.id $g.id }}{{ $idx = $k }}{{ end }}{{ end }}
+<nav class="tank-pager">
+  {{ if gt $idx 0 }}{{ $p := index $groups (sub $idx 1) }}<a href="/aquarium/{{ $p.id }}/">&larr; {{ $p.title }}</a>{{ else }}<span></span>{{ end }}
+  {{ if lt $idx (sub (len $groups) 1) }}{{ $nx := index $groups (add $idx 1) }}<a href="/aquarium/{{ $nx.id }}/">{{ $nx.title }} &rarr;</a>{{ end }}
+</nav>
+
+<dialog id="lightbox" class="lightbox" aria-label="Enlarged screenshot">
+  <img src="" alt="">
+  <p class="lb-cap"></p>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById("lightbox");
+  if (!d || !d.showModal) return;            // very old browser: links just open the image
+  const img = d.querySelector("img"), cap = d.querySelector(".lb-cap");
+  let set = [], i = 0;
+  const show = () => {
+    const a = set[i];
+    img.src = a.href;
+    img.alt = a.querySelector("img").alt;
+    cap.textContent = (a.dataset.step || "") +
+      (set.length > 1 ? "  \u00b7  " + (i + 1) + "/" + set.length + "  \u00b7  \u2190 \u2192" : "");
+  };
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    set = [...a.closest(".chain").querySelectorAll("a.zoom")];
+    i = set.indexOf(a);
+    show();
+    d.showModal();
+  }));
+  d.addEventListener("click", () => d.close());
+  d.addEventListener("keydown", e => {
+    if (set.length < 2) return;
+    if (e.key === "ArrowRight") { i = (i + 1) % set.length; show(); }
+    if (e.key === "ArrowLeft")  { i = (i - 1 + set.length) % set.length; show(); }
+  });
+})();
+</script>
+{{ end }}

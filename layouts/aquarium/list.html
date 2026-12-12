@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $aq := hugo.Data.aquarium }}
+<section class="hero">
+  <p class="cmd"><span class="sigil">$</span> ls ~/aquarium</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="summary prose">{{ . }}</div>{{ end }}
+</section>
+
+{{ $shown := 0 }}
+<div class="tank-grid">
+{{ range $aq.groups }}
+  {{ $vis := slice }}
+  {{ range .tanks }}{{ if or hugo.IsServer (not .draft) }}{{ $vis = $vis | append . }}{{ end }}{{ end }}
+  {{ if $vis }}
+  {{ $shown = add $shown 1 }}
+  <a class="tank-card" href="/aquarium/{{ .id }}/">
+    <div class="tank-cover"><img src="/aquarium/{{ .cover }}" alt="" loading="lazy"></div>
+    <div class="tank-card-body">
+      <h2>{{ .title }}</h2>
+      {{ with .tagline }}<p>{{ . }}</p>{{ end }}
+      <span class="tank-count">{{ len $vis }} {{ cond (eq (len $vis) 1) "specimen" "specimens" }} &rarr;</span>
+    </div>
+  </a>
+  {{ end }}
+{{ end }}
+</div>
+{{ if eq $shown 0 }}<p class="muted">The tanks are being stocked. Check back soon.</p>{{ end }}
+{{ end }}
