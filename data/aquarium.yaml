@@ -22,7 +22,6 @@ groups:
 
     tanks:
       - name: "Insurance policy behind a fake robot check"
-        draft: true
         lure: "OneDrive share of an \"Allstate_Insurance_Policy\" PDF"
         domain: "secured-accessing-document-review-<random>.heaavytechhills88.workers[.]dev"
         hosting: "Cloudflare Workers"
@@ -42,7 +41,6 @@ groups:
           - { src: "30.webp", step: "Code generated", alt: "Same page showing a one-time verification code valid for 9:56" }
 
       - name: "Subpoena from a law firm"
-        draft: true
         lure: "\"Subpoena Document shared with you\" under a law firm's name"
         domain: "dev-<hex>.palofloral[.]com/<token>"
         hosting: "Subdomain on a registered domain"
@@ -59,7 +57,6 @@ groups:
           - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
 
       - name: "Q2 report on SharePoint"
-        draft: true
         lure: "SharePoint share of \"Q2_Report_2026.pdf\""
         domain: "catsgoods[.]com/<numeric-id>"
         hosting: "Registered domain"
@@ -74,7 +71,6 @@ groups:
           - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
 
       - name: "DocuSign: verify to sign"
-        draft: true
         lure: "DocuSign document waiting for a signature"
         domain: "<random>.<account>.workers[.]dev"
         hosting: "Cloudflare Workers"
@@ -89,7 +85,6 @@ groups:
           - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
 
       - name: "Voicemail notification"
-        draft: true
         lure: "New voicemail, \"Voicemail_Message.mp3\""
         domain: "<random>.<account>.workers[.]dev"
         hosting: "Cloudflare Workers"
@@ -104,7 +99,6 @@ groups:
           - { src: "devicelogin.webp", step: "Code entered on the real Microsoft site", alt: "Genuine Microsoft 'Enter code to allow access' page at login.microsoftonline.com/common/oauth2/deviceauth" }
 
       - name: "NDA ready for review"
-        draft: true
         lure: "Non-disclosure agreement waiting for review and signature"
         domain: "docu-sign-doc.sync-auto.workers[.]dev/app"
         hosting: "Cloudflare Workers"
@@ -128,7 +122,6 @@ groups:
     attack: ["T1566.002", "T1204.001", "T1056.003"]
     tanks:
       - name: "Hospital \"secure document\" on systeme.io"
-        draft: true
         lure: "Encrypted document sent by a named person at a hospital"
         domain: "merrittrust[.]club/<org-name> → <org-name>.mqelec[.]com/<path>/"
         hosting: "systeme.io page builder then a registered domain"
@@ -146,7 +139,6 @@ groups:
           - { src: "19.webp", step: "Credential page", alt: "Microsoft sign-in clone reached from the landing page" }
 
       - name: "Taskade doc to an Outlook sign-in"
-        draft: true
         lure: "\"You've received (4) new documents\" from a named sender"
         domain: "taskade[.]com/d/<id> → <random>.csmisoluttions[.]com/?<param>=<base64>"
         hosting: "Taskade shared page, then a registered domain"
@@ -164,7 +156,6 @@ groups:
           - { src: "16.webp", step: "Credential page", alt: "Microsoft sign-in clone saying 'to continue to Outlook'" }
 
       - name: "Adobe document on a Mixpanel page"
-        draft: true
         lure: "\"YOU HAVE RECEIVED A NEW DOCUMENT\", Adobe-branded"
         domain: "mixpanel[.]com/public/<id> → lqwia-sharespoin.teknions[.]com/<token>"
         hosting: "Mixpanel public report page, then a registered domain"
@@ -181,7 +172,6 @@ groups:
           - { src: "13.webp", step: "Credential page", alt: "Microsoft sign-in clone on the second hop" }
 
       - name: "\"Secure message\" on pagedeck"
-        draft: true
         lure: "Secure document from a law firm (sender redacted)"
         domain: "were-race-on.pagedeck[.]app/<id> → securedeliveryauth.tbsinvestassetxx[.]sbs/?<params>"
         hosting: "pagedeck.app, then a .sbs domain"
@@ -197,7 +187,6 @@ groups:
           - { src: "10.webp", step: "Credential page", alt: "Microsoft sign-in clone on a .sbs domain" }
 
       - name: "ShareFile PDF"
-        draft: true
         lure: "PDF attachment, \"2 Documents.pdf\", with ShareFile branding"
         domain: "delongsin[.]com/<long-token>"
         hosting: "Registered domain"
@@ -213,7 +202,6 @@ groups:
           - { src: "04.webp", step: "Credential page", alt: "Microsoft sign-in clone reached from the PDF" }
 
       - name: "Fake document verification on S3"
-        draft: true
         lure: "\"Microsoft Secure Document Sharing\""
         domain: "subscribeparty.s3.us-east-1.amazonaws[.]com/newcast.html → <32-hex>.0-360[.]biz/?<params>"
         hosting: "AWS S3 then a .biz domain"
@@ -237,7 +225,6 @@ groups:
     attack: ["T1056.003", "T1583.001"]
     tanks:
       - name: "Microsoft 365 sign-in clone"
-        draft: true
         images:
           - { src: "12.webp", alt: "Fake Microsoft 365 sign-in page" }
         urls:
@@ -259,7 +246,6 @@ groups:
     attack: ["T1608.005", "T1583.006"]
     tanks:
       - name: "Athena StealthRoute operator panel"
-        draft: true
         domain: "open.californiacavalry[.]com"
         hosting: "Registered domain"
         tells:
@@ -270,7 +256,6 @@ groups:
           - { src: "23.webp", step: "Operator login", alt: "Athena StealthRoute login page asking for an access token linked to Telegram" }
 
       - name: "\"Verify you are human\" on S3"
-        draft: true
         domain: "shofhazadomn.s3.eu-west-3.amazonaws[.]com/continue.html"
         hosting: "AWS S3"
         tells:
