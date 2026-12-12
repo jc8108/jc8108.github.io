@@ -16,7 +16,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Anonymous FTP holds an Access database backup and a password-protected zip"
       - "A password from the database opens the zip; the mailbox inside gives a login for Telnet"
@@ -33,7 +32,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Anonymous SMB access to a Replication share mirroring SYSVOL"
       - "Groups.xml holds a GPP cpassword for SVC_TGS, decrypted with the published AES key"
@@ -52,7 +50,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "Metabase pre-auth RCE (CVE-2023-38646) gives a shell inside its Docker container"
       - "Environment variables in the container hold SSH credentials for the host user"
@@ -69,7 +66,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Adobe ColdFusion 8 on port 8500 with a known file upload RCE"
       - "Upload a JSP shell through the FCKeditor connector (CVE-2009-2265), shell as tolis, the account ColdFusion runs as"
@@ -86,7 +82,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "Directory brute force finds a developer's web shell (phpbash) left in /dev"
       - "www-data can sudo as scriptmanager with no password"
@@ -102,7 +97,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Medium
-    draft: true
     path:
       - "Drupal 7 with a known unauthenticated RCE"
       - "Shell as the IIS user"
@@ -118,7 +112,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Guest SMB access to a Backups share holding a full Windows backup (VHD)"
       - "Mount the VHD, pull SAM and SYSTEM, crack a user hash, SSH in"
@@ -135,7 +128,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "Searchor 2.4.0 passes user input to eval(): command injection, shell as svc"
       - "Credentials in a .git config are reused for svc's sudo"
@@ -151,7 +143,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Anonymous FTP is writable and points at the IIS web root"
       - "Upload an ASPX shell, browse to it, shell as the IIS app pool"
@@ -185,7 +176,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Medium
-    draft: true
     path:
       - "Guest access to an SMB share holds a PDF with MSSQL credentials"
       - "MSSQL xp_dirtree forces the SQL service to authenticate to Responder; NetNTLMv2 hash captured and cracked"
@@ -214,7 +204,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Anonymous RPC/LDAP lists domain users, including a service account"
       - "svc-alfresco doesn't require Kerberos pre-auth: AS-REP roast and crack"
@@ -233,7 +222,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "IIS 6.0 with WebDAV: buffer overflow in ScStoragePathFromUrl (CVE-2017-7269)"
       - "Shell as Network Service"
@@ -249,7 +237,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "IIS 6.0 WebDAV allows PUT and MOVE"
       - "PUT a shell as .txt, MOVE it to .aspx, browse to it"
@@ -265,7 +252,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "Path traversal in /show_image reads files, including the app's pom.xml"
       - "Spring Cloud Function SpEL injection (CVE-2022-22963) gives a shell"
@@ -283,7 +269,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Medium
-    draft: true
     path:
       - "Unauthenticated Jenkins on a high port; the Groovy script console runs commands"
       - "A KeePass database in the user's Documents cracks open"
@@ -303,7 +288,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "Request Tracker still uses its default admin login"
       - "A user's initial password sits in their RT profile: SSH in"
@@ -321,7 +305,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "Cacti 1.2.22 unauthenticated command injection (CVE-2022-46169), shell in a container"
       - "SUID capsh gives root inside the container; database credentials in the entrypoint script"
@@ -350,7 +333,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Medium
-    draft: true
     path:
       - "RPC lists domain users; a password spray finds an account using its username as its password"
       - "An azure.xml in a users share holds another user's password: WinRM"
@@ -368,7 +350,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Anonymous FTP exposes the whole C: drive"
       - "An old PRTG config backup holds a previous admin password; the current one follows the same pattern"
@@ -385,7 +366,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "An HTML comment points to a hidden /nibbleblog/ directory"
       - "Weak admin password, then Nibbleblog's image plugin uploads PHP (CVE-2015-6967)"
@@ -401,7 +381,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Rejetto HttpFileServer 2.3 with remote command execution (CVE-2014-6287)"
       - "Shell as a local user"
@@ -417,7 +396,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "An exposed .git directory gives the site's source code"
       - "ImageMagick arbitrary file read (CVE-2022-44268) leaks the SQLite database with a user's password: SSH"
@@ -449,7 +427,6 @@ labs:
     platform: HTB
     os: Linux
     difficulty: Easy
-    draft: true
     path:
       - "A URL-to-PDF app; exiftool on the output shows pdfkit v0.8.6"
       - "pdfkit command injection (CVE-2022-25765) in the URL gives a shell as ruby"
@@ -466,7 +443,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Medium
-    draft: true
     path:
       - "An Excel macro in a public SMB share has MSSQL credentials"
       - "xp_dirtree to Responder captures the SQL service hash; crack it"
@@ -497,7 +473,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Staff names on the company website → username wordlist (Kerbrute confirms fsmith)"
       - "fsmith doesn't require pre-auth: AS-REP roast and crack"
@@ -516,7 +491,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Medium
-    draft: true
     path:
       - "Second-order SQL injection in the signup form shows every user's notes"
       - "One note holds SMB credentials; the share is the web root of a second site"
@@ -534,7 +508,6 @@ labs:
     platform: HTB
     os: Windows
     difficulty: Easy
-    draft: true
     path:
       - "Anonymous SMB share holds a zipped WinRM backup; crack the zip, then the PFX inside"
       - "Certificate auth to WinRM over HTTPS (5986)"
@@ -551,7 +524,6 @@ labs:
     os: Windows
     difficulty: Easy
     link: "https://cyberdefenders.org/blueteam-ctf-challenges/reveal/"
-    draft: true
     path:
       - "Memory dump of a workstation the SIEM flagged; Volatility identifies Windows 10 x64"
       - "Process list: powershell.exe with a hidden window, parent of net.exe"
@@ -569,7 +541,6 @@ labs:
     platform: TryHackMe
     os: Windows AD network
     difficulty: 3 domains
-    draft: true
     shots:
       - { src: "throwback-01.webp", alt: "The Throwback network: three domains behind one firewall" }
       - { src: "throwback-02.webp", alt: "pfSense login on Throwback-FW01" }
